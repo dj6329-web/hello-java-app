@@ -1,22 +1,24 @@
 public class HelloApp {
     public static void main(String[] args) {
-        String name;
+        String names;
 
         if (args.length == 0) {
-            name = "World";
+            names = "World";
         } else {
-            // Using StringBuilder to join multiple names with a comma
             StringBuilder nameBuilder = new StringBuilder();
-            for (int i = 0; i < args.length; i++) {
-                nameBuilder.append(args[i]);
-                // Add a comma and space between names, but not after the last name
-                if (i < args.length - 1) {
+            boolean first = true;
+
+            // The Enhanced For Loop (For-Each)
+            for (String name : args) {
+                if (!first) {
                     nameBuilder.append(", ");
                 }
+                nameBuilder.append(name);
+                first = false;
             }
-            name = nameBuilder.toString();
+            names = nameBuilder.toString();
         }
 
-        System.out.println("Hello, " + name + "!");
+        System.out.println("Hello, " + names + "!");
     }
 }
