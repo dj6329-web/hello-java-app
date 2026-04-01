@@ -1,21 +1,16 @@
 public class HelloApp {
     public static void main(String[] args) {
-        String name;
+        String names;
 
-        if (args.length == 0) {
-            name = "World";
+        // Check if any arguments were provided
+        if (args.length > 0) {
+            // Join all arguments with a comma-space delimiter
+            names = String.join(", ", args);
         } else {
-            StringBuilder nameBuilder = new StringBuilder();
-            
-            // Append every name followed by a comma and space
-            for (String val : args) {
-                nameBuilder.append(val).append(", ");
-            }
-
-            // Remove the trailing delimiter (the last ", ")
-            name = nameBuilder.substring(0, nameBuilder.length() - 2);
+            // Default value if no arguments exist
+            names = "World";
         }
 
-        System.out.println("Hello, " + name + "!");
+        System.out.println("Hello, " + names + "!");
     }
 }
